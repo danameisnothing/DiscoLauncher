@@ -363,8 +363,7 @@ function stickyLetter(scroll) {
     var overthrowingEl
     var overthrowingElTop
     const wInsets = windowInsets()
-    const allLetterTiles = $("div.app-list-container > div.disco-element.disco-app-tile.disco-letter-tile")
-    Array.from(allLetterTiles).reverse().forEach((element, index) => {
+    window.letterTiles.forEach((element, index) => {
         const scrollTop = window.letterTileHeights[index] - scroll - wInsets.top
         if (scrollTop < 0 && !stickyEl) stickyEl = element
         else if (0 <= scrollTop && scrollTop < 64 && !overthrowingEl) {

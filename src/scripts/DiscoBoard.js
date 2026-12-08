@@ -462,7 +462,8 @@ function sortObjectsByKey(a, b) {
   }
 }
 // Output: [{ label: "1" }, { label: "2" }, { label: "A" }, { label: "a" }, { label: "B" }, { label: "c" }, { label: "#" }, { label: "@" }]
-window.letterTileHeights = []
+window.letterTileHeights = [];
+window.letterTiles = [];
 const backendMethods = {
   reset: async () => {
     try {
@@ -516,6 +517,7 @@ const backendMethods = {
       );
       // optimization to fix jank frames on scrolling
       window.letterTileHeights.push(letter.offsetTop)
+      window.letterTiles.push(letter)
       appSortCategories[labelSortCategory].forEach((app) => {
         const ipe = window.iconPackDB[app.packageName];
         const iconurl = JSON.parse(Disco.getAppIconURL(app.packageName));
@@ -531,6 +533,7 @@ const backendMethods = {
       });
     });
     window.letterTileHeights.reverse();
+    window.letterTiles.reverse();
     scrollers.app_page_scroller.refresh();
   },
   getAppDetails: (packageName, rawDetails = false) => {

@@ -424,6 +424,9 @@ function updateShadeOpacity(x) {
         slideContent.style.setProperty("--shade-opacity", newOpacity);
     });
 }
+// this burns so much of the budget when transitioning
+// not sure what's the point here, since I don't even know if you could set custom image backgrounds in Windows Phone 8.1?
+/*
 let lastUpdateTime = 0;
 let shadeOpacityLast = null;
 
@@ -445,3 +448,4 @@ function shadeOpacity(timestamp) {
     requestAnimationFrame(shadeOpacity);
 }
 requestAnimationFrame(shadeOpacity);
+*/

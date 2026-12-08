@@ -359,26 +359,28 @@ function getTranslateY(element) {
 function stickyLetter(scroll) {
     if (document.querySelector("div.inner-page.app-list-page").classList.contains("app-menu-back") || document.querySelector("div.inner-page.app-list-page").classList.contains("app-menu-back-intro")) return;
     scroll = Math.max(Math.min(scroll, -window.scrollers.app_page_scroller.maxScrollY), -window.scrollers.app_page_scroller.minScrollY)
-    clearTimeout(window.stickyLetterTimeout)
     var stickyEl
     var overthrowingEl
+    var overthrowingElTop
     const wInsets = windowInsets()
     const allLetterTiles = $("div.app-list-container > div.disco-element.disco-app-tile.disco-letter-tile")
     Array.from(allLetterTiles).reverse().forEach((element, index) => {
-        const scrollTop = element.offsetTop - scroll - wInsets.top
-        if (scrollTop < 0 && !stickyEl) stickyEl = element; else if (0 <= scrollTop && scrollTop < 64 && !overthrowingEl) overthrowingEl = element;
+        const scrollTop = window.letterTileHeights[index] - scroll - wInsets.top
+        if (scrollTop < 0 && !stickyEl) stickyEl = element
+        else if (0 <= scrollTop && scrollTop < 64 && !overthrowingEl) {
+            overthrowingEl = element;
+            overthrowingElTop = window.letterTileHeights[index];
+        }
     })
     if (stickyEl) {
-        stickyLetterTile.css({ visibility: "visible", top: `calc(${overthrowingEl ? overthrowingEl.offsetTop - scroll - wInsets.top - 64 : 0}px + var(--window-inset-top))`, "--transform": overthrowingEl ? overthrowingEl.offsetTop - scroll - wInsets.top - 64 + "px" : "0px" })
+        stickyLetterTile.css({ visibility: "visible", top: `calc(${overthrowingEl ? overthrowingElTop - scroll - wInsets.top - 64 : 0}px + var(--window-inset-top))`, "--transform": overthrowingEl ? overthrowingElTop - scroll - wInsets.top - 64 + "px" : "0px" })
         stickyLetterTile.children("p.disco-app-tile-icon").text(stickyEl.getAttribute("icon"))
         if (scroll >= 21) document.querySelector("div.app-list").classList.add("hide-back"); else document.querySelector("div.app-list").classList.remove("hide-back");
-        document.querySelector("div.app-list").style.clipPath = `inset(calc(0px + var(--window-inset-top) + 64px + ${overthrowingEl ? overthrowingEl.offsetTop - scroll - wInsets.top - 64 : 0}px) 0 0 0)`
+        document.querySelector("div.app-list").style.clipPath = `inset(calc(0px + var(--window-inset-top) + 64px + ${overthrowingEl ? overthrowingElTop - scroll - wInsets.top - 64 : 0}px) 0 0 0)`
     } else {
         stickyLetterTile.css({ visibility: "hidden" })
         document.querySelector("div.app-list").classList.remove("hide-back")
     }
-    window.stickyLetterTimeout = setTimeout(() => {
-    }, 10);
 }
 
 const appSearchNoResult = document.querySelector("div.app-search-no-result")

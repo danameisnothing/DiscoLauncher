@@ -143,7 +143,7 @@ const boardMethods = {
       h: size[1],
     };
 
-    const widget = window.tileListGrid.addWidget(
+    const widget = window.tileListGrid.makeWidget(
       DiscoElements.wHomeTile(
         options.icon,
         options.iconbg,
@@ -908,7 +908,7 @@ const backendMethods = {
             homeTile.classList.add("iconpack0")
           }
         }
-        const el = window.tileListGrid.addWidget(
+        const el = window.tileListGrid.makeWidget(
           homeTile,
           {
             w: tile.w,

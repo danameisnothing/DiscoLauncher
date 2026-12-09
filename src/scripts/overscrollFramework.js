@@ -106,7 +106,7 @@ function DiscoScroll(selector, options = {}) {
     scroller = new BScroll(selector, Object.assign({
       disableMouse: false,
       disableTouch: false,
-      HWCompositing: false,
+      HWCompositing: true,
       bounceTime: 300,
       swipeBounceTime: 200,
       outOfBoundaryDampingFactor: 1,
@@ -212,7 +212,7 @@ function DiscoSlide(selector, options = {}) {
       bounce: false,
       disableMouse: false,
       disableTouch: false,
-      HWCompositing: false,
+      HWCompositing: true,
       scrollX: true,
       scrollY: false,
       momentum: false,

@@ -45,7 +45,7 @@ const bs = new DiscoSlide("#settings-pages", {
     disableMouse: false,
     disableTouch: false,
     momentum: false,
-    HWCompositing: false,
+    HWCompositing: true,
     slide: {
         threshold: 100,
         loop: true,
